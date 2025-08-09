@@ -10,7 +10,7 @@ class CompanyCategoryController extends Controller
 {
     public function index()
     {
-        $categories = CompanyCategory::get();
+        $categories = CompanyCategory::paginate(10);
 
         return view('category.index', compact('categories'));
     }
@@ -47,6 +47,9 @@ class CompanyCategoryController extends Controller
     public function destroy($id)
     {
         $category = CompanyCategory::findorfail($id);
+
+        $category->companies()->delete();
+
         $category->delete();
 
         return redirect()->route('category.index')->with('success', 'Category Deleted Successfully.');

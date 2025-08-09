@@ -13,7 +13,7 @@ class CompanyController extends Controller
     {
         $categories = CompanyCategory::get();
 
-        $companies = Company::with('category')->get();
+        $companies = Company::with('category')->paginate(10);
 
         return view('company.index', compact('categories', 'companies'));
     }

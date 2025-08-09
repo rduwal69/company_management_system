@@ -21,7 +21,7 @@
                             @php
                                 $count = 1;
                             @endphp
-                            @foreach ($categories as $category)
+                            @foreach ($categories as $key => $category)
                                 <tr>
                                     <td>{{ $count++ }}</td>
                                     <td>{{ $category->title ?? '' }}</td>
@@ -44,6 +44,10 @@
                             @endforeach
                         </tbody>
                     </table>
+
+                    <div class="d-flex justify-content-end mt-3">
+                        {{ $categories->links() }}
+                    </div>
                 </div>
             </div>
 

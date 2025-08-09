@@ -11,6 +11,7 @@
         content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <link href="{{ asset('static/css/bootstrap.min.css') }}" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="shortcut icon" href="{{ asset('static/img/icons/icon-48x48.png') }}" />

@@ -56,6 +56,9 @@
                             @endforeach
                         </tbody>
                     </table>
+                    <div class="d-flex justify-content-end mt-3">
+                        {{ $companies->links() }}
+                    </div>
                 </div>
             </div>
 
