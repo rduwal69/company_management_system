@@ -9,6 +9,8 @@
     <meta name="author" content="AdminKit">
     <meta name="keywords"
         content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="shortcut icon" href="{{ asset('static/img/icons/icon-48x48.png') }}" />
@@ -34,10 +36,26 @@
                         Pages
                     </li>
 
-                    <li class="sidebar-item active">
-                        <a class="sidebar-link" href="index.html">
+                    <li class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                        <a class="sidebar-link" href="{{ route('dashboard') }}">
                             <i class="align-middle" data-feather="sliders"></i> <span
                                 class="align-middle">Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li
+                        class="sidebar-item {{ request()->routeIs(['category.index', 'category.edit']) ? 'active' : '' }}">
+                        <a class="sidebar-link" href="{{ route('category.index') }}">
+                            <i class="align-middle" data-feather="align-left"></i> <span
+                                class="align-middle">Category</span>
+                        </a>
+                    </li>
+
+                    <li
+                        class="sidebar-item {{ request()->routeIs(['company.index', 'company.edit']) ? 'active' : '' }}">
+                        <a class="sidebar-link" href="{{ route('company.index') }}">
+                            <i class="align-middle" data-feather="align-left"></i> <span
+                                class="align-middle">Company</span>
                         </a>
                     </li>
                 </ul>
@@ -346,6 +364,44 @@
                 defaultDate: defaultDate
             });
         });
+    </script>
+
+    <script>
+        function deleteWarning(url) {
+            Swal.fire({
+                title: 'Are you sure to delete?',
+                text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#886cc0',
+                cancelButtonColor: '#dd6b55',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    let form = document.createElement('form');
+                    form.action = url;
+                    form.method = 'POST';
+
+                    // CSRF token from meta tag
+                    let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                    let csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = '_token';
+                    csrfInput.value = csrfToken;
+                    form.appendChild(csrfInput);
+
+                    let methodInput = document.createElement('input');
+                    methodInput.type = 'hidden';
+                    methodInput.name = '_method';
+                    methodInput.value = 'DELETE';
+                    form.appendChild(methodInput);
+
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
     </script>
 
 </body>
